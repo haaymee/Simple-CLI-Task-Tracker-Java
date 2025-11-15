@@ -11,7 +11,7 @@ public enum TaskStatus {
         this.status = status;
     }
 
-    public String getStatus() {
+    public String getStatusString() {
         return status;
     }
 }

@@ -9,14 +9,13 @@ public class Main {
             return;
         }
 
-        Task task = new Task(args[0]);
-        System.out.println(task.toString());
+        TaskManager taskManager = new TaskManager();
+        taskManager.AddTask("Do Grocery");
+        taskManager.AddTask("Do Homework");
+        taskManager.AddTask("Go For a Run");
 
-        task.EditTitle("Do Homework");
-        System.out.println(task.toString());
+        taskManager.SerializeTasks();
 
-        task.EditStatus(TaskStatus.DONE);
-        System.out.println(task.toString());
 
 
 //

@@ -6,12 +6,12 @@ public class Task {
     private int id;
     private String title;
     private TaskStatus status;
-    private LocalDateTime createdAt;
+    private final LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
     public Task(String title)
     {
-        id = 0;
+        this.id = 0;
         this.title = title;
         this.status = TaskStatus.TODO;
         this.createdAt = LocalDateTime.now();
@@ -33,13 +33,37 @@ public class Task {
     public void EditStatus(TaskStatus newStatus)
     {
         String message = "Changed Task " + this.id +
-                " status from " + "\"" + this.status.getStatus() + "\"" +
-                " to " + "\"" + newStatus.getStatus() + "\"";
+                " status from " + "\"" + this.status.getStatusString() + "\"" +
+                " to " + "\"" + newStatus.getStatusString() + "\"";
 
         System.out.println(message);
 
         this.status = newStatus;
         this.updatedAt = LocalDateTime.now();
+    }
+
+    public int getId() {
+        return this.id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public TaskStatus getStatus() {
+        return status;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
     }
 
     @Override
@@ -49,7 +73,7 @@ public class Task {
 
         return "\nTask ID: " + this.id +
                 "\nTask Title: " + this.title +
-                "\nTask Status: " + this.status.getStatus() +
+                "\nTask Status: " + this.status.getStatusString() +
                 "\nCreated At: " + this.createdAt.format(formatter) +
                 "\nUpdated At: " + this.updatedAt.format(formatter) + "\n";
     }
