@@ -1,46 +1,22 @@
 {
-  "lastIdUsed" : 7,
+  "lastIdUsed" : 4,
   "tasks" : [ {
     "id" : 0,
-    "title" : "Do Grocery",
+    "title" : "Do Groceries",
     "status" : "TODO",
-    "createdAt" : "2025-11-16T15:00:13.372244",
-    "updatedAt" : "2025-11-16T15:00:13.372244"
+    "createdAt" : "2025-11-16T21:02:37.8786741",
+    "updatedAt" : "2025-11-16T21:02:37.8786741"
   }, {
     "id" : 1,
-    "title" : "Do Homework",
-    "status" : "TODO",
-    "createdAt" : "2025-11-16T15:00:13.374272",
-    "updatedAt" : "2025-11-16T15:00:13.374272"
-  }, {
-    "id" : 2,
-    "title" : "Go For a Run",
-    "status" : "TODO",
-    "createdAt" : "2025-11-16T15:00:13.374272",
-    "updatedAt" : "2025-11-16T15:00:13.374272"
-  }, {
-    "id" : 3,
     "title" : "Do Java Coding",
     "status" : "TODO",
-    "createdAt" : "2025-11-16T15:14:39.7931784",
-    "updatedAt" : "2025-11-16T15:14:39.7931784"
+    "createdAt" : "2025-11-16T21:02:47.8974919",
+    "updatedAt" : "2025-11-16T21:02:47.8974919"
   }, {
-    "id" : 4,
+    "id" : 2,
     "title" : "Do ASP .NET Coding",
-    "status" : "TODO",
-    "createdAt" : "2025-11-16T15:16:18.1703728",
-    "updatedAt" : "2025-11-16T15:16:18.1703728"
-  }, {
-    "id" : 5,
-    "title" : "Do ASP .NET Coding",
-    "status" : "TODO",
-    "createdAt" : "2025-11-16T15:16:52.4453216",
-    "updatedAt" : "2025-11-16T15:16:52.4453216"
-  }, {
-    "id" : 6,
-    "title" : "Buy shoes",
-    "status" : "TODO",
-    "createdAt" : "2025-11-16T15:17:35.7581006",
-    "updatedAt" : "2025-11-16T15:17:35.7581006"
+    "status" : "IN_PROGRESS",
+    "createdAt" : "2025-11-16T21:02:55.0377471",
+    "updatedAt" : "2025-11-16T21:17:15.4639699"
   } ]
 }

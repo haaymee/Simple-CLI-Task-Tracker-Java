@@ -49,48 +49,48 @@ public class TaskManager {
 
         if (savedTasks.putIfAbsent(task.getId(), task) != null)
         {
-            System.out.println("Task adding failed. Task Id already exists in collection");
+            System.out.println("\nTask adding failed. Task Id already exists in collection\n\n");
             return;
         }
 
-        System.out.format("Task added successfully (ID: %d)\n", task.getId());
+        System.out.format("\nTask added successfully (ID: %d)\n\n", task.getId());
     }
 
     public void UpdateTaskTitle(int taskId, String title)
     {
         if (!this.savedTasks.containsKey(taskId))
         {
-            System.out.printf("There are no tasks with ID %d\n", taskId);
+            System.out.printf("\nThere are no tasks with ID %d\n\n", taskId);
             return;
         }
 
         this.savedTasks.get(taskId).EditTitle(title);
-        System.out.printf("Task %d title has changed to %s", taskId, title);
+        System.out.printf("\nTask %d title has changed to %s\n\n", taskId, title);
     }
 
     public void UpdateTaskStatus(int taskId, TaskStatus status)
     {
         if (!this.savedTasks.containsKey(taskId))
         {
-            System.out.printf("There are no tasks with ID %d\n", taskId);
+            System.out.printf("\nThere are no tasks with ID %d\n\n", taskId);
             return;
         }
 
         this.savedTasks.get(taskId).EditStatus(status);
-        System.out.printf("Task %d status has changed to %s", taskId, status.getStatusString());
+        System.out.printf("\nTask %d status has changed to %s\n\n", taskId, status.getStatusString());
     }
 
     public void DeleteTaskById(int taskId)
     {
         if (!this.savedTasks.containsKey(taskId))
         {
-            System.out.printf("There are no tasks with ID %d\n", taskId);
+            System.out.printf("There are no tasks with ID %d\n\n", taskId);
             return;
         }
 
 
         Task poppedTask = this.savedTasks.remove(taskId);
-        System.out.printf("\nRemoved Task %d (%s)\n", taskId, poppedTask.getTitle());
+        System.out.printf("\nRemoved Task %d (%s)\n\n", taskId, poppedTask.getTitle());
     }
 
     public Task GetTaskById(int id)
@@ -137,7 +137,7 @@ public class TaskManager {
     {
         if (this.savedTasks.isEmpty())
         {
-            System.out.println("There are no currently saved tasks");
+            System.out.println("\nThere are no currently saved tasks\n\n");
             return;
         }
 
@@ -157,11 +157,11 @@ public class TaskManager {
 
         if (tasks.isEmpty())
         {
-            System.out.printf("\nThere are no \"%s\" tasks\n", filter.getStatusString());
+            System.out.printf("\nThere are no \"%s\" tasks\n\n", filter.getStatusString());
             return;
         }
 
-        System.out.printf("\nListing \"%s\" tasks\n", filter.getStatusString());
+        System.out.printf("\nListing \"%s\" tasks\n\n", filter.getStatusString());
         for (Task task : tasks)
             System.out.println(task);
     }

@@ -31,9 +31,14 @@
         <artifactId>maven-jar-plugin</artifactId>
         <version>3.4.2</version>
       </plugin>
+      <plugin>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.14.1</version>
+      </plugin>
     </plugins>
   </build>
   <properties>
+    <maven.compiler.release>17</maven.compiler.release>
     <jackson.version>3.0.2</jackson.version>
   </properties>
 </project>

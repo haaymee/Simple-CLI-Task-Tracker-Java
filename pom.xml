@@ -42,10 +42,16 @@
                 <artifactId>maven-jar-plugin</artifactId>
                 <version>3.4.2</version> <!-- Use a recent stable version -->
             </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.14.1</version>
+            </plugin>
         </plugins>
     </build>
 
     <properties>
+        <maven.compiler.release>17</maven.compiler.release>
         <jackson.version>3.0.2</jackson.version>
     </properties>
 
