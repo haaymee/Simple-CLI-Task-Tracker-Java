@@ -8,12 +8,9 @@ public class Main {
         }
 
         TaskManager taskManager = new TaskManager();
-        taskManager.AddTask("Do Grocery");
-        taskManager.AddTask("Do Homework");
-        taskManager.AddTask("Go For a Run");
 
         taskManager.SerializeTasks();
-
+        taskManager.ShowAllSavedTasks();
 
 
 //

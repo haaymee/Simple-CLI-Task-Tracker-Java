@@ -10,6 +10,9 @@
     <name>Task Tracker</name>
 
     <build>
+
+        <sourceDirectory>src</sourceDirectory>
+
         <plugins>
 
             <!-- https://mvnrepository.com/artifact/org.apache.maven.plugins/maven-shade-plugin -->

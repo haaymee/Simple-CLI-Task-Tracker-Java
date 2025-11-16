@@ -9,8 +9,13 @@ public class Task {
     private int id;
     private String title;
     private TaskStatus status;
-    private final LocalDateTime createdAt;
+    private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
+
+    public Task()
+    {
+
+    }
 
     public Task(String title)
     {
@@ -73,7 +78,7 @@ public class Task {
     @Override
     public String toString() {
 
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy MMM dd - h:mm a");
 
         return "\nTask ID: " + this.id +
                 "\nTask Title: " + this.title +

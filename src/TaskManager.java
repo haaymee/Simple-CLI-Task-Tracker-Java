@@ -1,3 +1,4 @@
+import tools.jackson.core.JacksonException;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.SerializationFeature;
@@ -26,13 +27,22 @@ public class TaskManager {
     {
         this.savedTasks = new HashMap<>();
         this.saveFilePath = "savedTasks.json";
-        this.mapper = JsonMapper.builder().enable(SerializationFeature.INDENT_OUTPUT).build();
+        this.mapper = JsonMapper.builder()
+                .enable(SerializationFeature.INDENT_OUTPUT)
+                .build();
+
+        LoadSavedTasksFromJson();
     }
 
     public TaskManager(String saveFilePath)
     {
         savedTasks = new HashMap<>();
         this.saveFilePath = saveFilePath;
+        this.mapper = JsonMapper.builder()
+                .enable(SerializationFeature.INDENT_OUTPUT)
+                .build();
+
+        LoadSavedTasksFromJson();
     }
 
     public void AddTask(String title)
@@ -73,27 +83,25 @@ public class TaskManager {
 
     public void LoadSavedTasksFromJson()
     {
-        StringBuilder content = new StringBuilder();
-        try (BufferedReader br = new BufferedReader(new FileReader(saveFilePath))) {
-            String line;
-            while ((line = br.readLine()) != null) {
-                content.append(line);
-            }
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+        try {
+            JsonNode root = mapper.readTree(new File(saveFilePath));
 
-        content.toString().trim();
+            lastIdUsed = root.get("lastIdUsed").asInt();
+
+            ArrayNode taskNodes = (ArrayNode) root.get("tasks");
+            for (JsonNode taskNode : taskNodes) {
+                Task task = mapper.treeToValue(taskNode, Task.class);
+                this.savedTasks.putIfAbsent(task.getId(), task);
+            }
+        }
+        catch (JacksonException e) {
+            System.out.println("Mapping of JSON string to Task model failed.");
+        }
     }
 
-    private String MapTaskToJson(Task task)
+    public void ShowAllSavedTasks()
     {
-        return "{\n" +
-                "\t\t\"id\": " + task.getId() + ",\n" +
-                "\t\t\"title\": " + String.format("\"%s\"", task.getTitle()) + ",\n" +
-                "\t\t\"status\": " + String.format("\"%s\"", task.getStatus()) + ",\n" +
-                "\t\t\"createdAt\": " + String.format("\"%s\"", task.getCreatedAt()) + ",\n" +
-                "\t\t\"updatedAt\": " + String.format("\"%s\"", task.getUpdatedAt()) + "\n" +
-                "\t}";
+        for (Task task : this.savedTasks.values())
+            System.out.println(task);
     }
 }
