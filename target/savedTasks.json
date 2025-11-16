@@ -1,0 +1,22 @@
+{
+  "lastIdUsed" : 3,
+  "tasks" : [ {
+    "id" : 0,
+    "title" : "Do Grocery",
+    "status" : "TODO",
+    "createdAt" : "2025-11-16T14:17:53.2029209",
+    "updatedAt" : "2025-11-16T14:17:53.2029209"
+  }, {
+    "id" : 1,
+    "title" : "Do Homework",
+    "status" : "TODO",
+    "createdAt" : "2025-11-16T14:17:53.2039231",
+    "updatedAt" : "2025-11-16T14:17:53.2039231"
+  }, {
+    "id" : 2,
+    "title" : "Go For a Run",
+    "status" : "TODO",
+    "createdAt" : "2025-11-16T14:17:53.2049205",
+    "updatedAt" : "2025-11-16T14:17:53.2049205"
+  } ]
+}

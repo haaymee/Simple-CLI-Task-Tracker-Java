@@ -1,6 +1,9 @@
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
+@JsonPropertyOrder({"id","title","status","createdAt","updatedAt"})
 public class Task {
 
     private int id;
