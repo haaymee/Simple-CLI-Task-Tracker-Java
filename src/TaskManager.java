@@ -6,10 +6,7 @@ import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.node.ArrayNode;
 import tools.jackson.databind.node.ObjectNode;
 
-import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileReader;
-import java.io.IOException;
 import java.nio.file.*;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -20,7 +17,7 @@ public class TaskManager {
 
     private final HashMap<Integer, Task> savedTasks;
     private final String saveFilePath;
-    private ObjectMapper mapper;
+    private final ObjectMapper mapper;
 
 
     public TaskManager()
@@ -57,6 +54,43 @@ public class TaskManager {
         }
 
         System.out.format("Task added successfully (ID: %d)\n", task.getId());
+    }
+
+    public void UpdateTaskTitle(int taskId, String title)
+    {
+        if (!this.savedTasks.containsKey(taskId))
+        {
+            System.out.printf("There are no tasks with ID %d\n", taskId);
+            return;
+        }
+
+        this.savedTasks.get(taskId).EditTitle(title);
+        System.out.printf("Task %d title has changed to %s", taskId, title);
+    }
+
+    public void UpdateTaskStatus(int taskId, TaskStatus status)
+    {
+        if (!this.savedTasks.containsKey(taskId))
+        {
+            System.out.printf("There are no tasks with ID %d\n", taskId);
+            return;
+        }
+
+        this.savedTasks.get(taskId).EditStatus(status);
+        System.out.printf("Task %d status has changed to %s", taskId, status.getStatusString());
+    }
+
+    public void DeleteTaskById(int taskId)
+    {
+        if (!this.savedTasks.containsKey(taskId))
+        {
+            System.out.printf("There are no tasks with ID %d\n", taskId);
+            return;
+        }
+
+
+        Task poppedTask = this.savedTasks.remove(taskId);
+        System.out.printf("\nRemoved Task %d (%s)\n", taskId, poppedTask.getTitle());
     }
 
     public Task GetTaskById(int id)
@@ -101,7 +135,34 @@ public class TaskManager {
 
     public void ShowAllSavedTasks()
     {
+        if (this.savedTasks.isEmpty())
+        {
+            System.out.println("There are no currently saved tasks");
+            return;
+        }
+
         for (Task task : this.savedTasks.values())
+            System.out.println(task);
+    }
+
+    public void ShowAllTasksByStatus(TaskStatus filter)
+    {
+        ArrayList<Task> tasks = new ArrayList<>();
+
+        for (Task task : this.savedTasks.values())
+        {
+            if (task.getStatus() == filter)
+                tasks.add(task);
+        }
+
+        if (tasks.isEmpty())
+        {
+            System.out.printf("\nThere are no \"%s\" tasks\n", filter.getStatusString());
+            return;
+        }
+
+        System.out.printf("\nListing \"%s\" tasks\n", filter.getStatusString());
+        for (Task task : tasks)
             System.out.println(task);
     }
 }
