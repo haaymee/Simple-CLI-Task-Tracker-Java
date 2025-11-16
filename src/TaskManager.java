@@ -1,4 +1,7 @@
-import java.io.FileWriter;
+import tools.jackson.databind.ObjectMapper;
+
+import java.io.BufferedReader;
+import java.io.FileReader;
 import java.io.IOException;
 import java.nio.file.*;
 import java.util.HashMap;
@@ -7,12 +10,12 @@ public class TaskManager {
 
     private static int lastIdUsed = 0;
 
-    private HashMap<Integer, Task> savedTasks;
-    private String saveFilePath;
+    private final HashMap<Integer, Task> savedTasks;
+    private final String saveFilePath;
 
     public TaskManager()
     {
-        savedTasks = new HashMap<>();
+        this.savedTasks = new HashMap<>();
         this.saveFilePath = "savedTasks.json";
     }
 
@@ -43,27 +46,26 @@ public class TaskManager {
 
     public void SerializeTasks()
     {
-        StringBuilder sb = new StringBuilder();
-        sb.append("{\n");
-        sb.append("\t\"lastIdUsed\": ").append(lastIdUsed).append(",\n");
-
-        for (int key : savedTasks.keySet())
-        {
-            sb.append(String.format("\t\"%d\": ", key)).append(MapTaskToJson(savedTasks.get(key)))
-                .append(",\n");
-        }
-        sb.delete(sb.length()-2, sb.length()-1);
-        sb.append("}\n");
-
-        Path filePath = Paths.get(this.saveFilePath);
-        try {
-            Files.writeString(filePath, sb.toString(), StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
-        } catch (IOException e) {
-            throw new RuntimeException("Could not save tasks to specified file path.");
-        }
+        ObjectMapper objectMapper = new ObjectMapper();
+        System.out.println(objectMapper);
     }
 
-    public String MapTaskToJson(Task task)
+    public void LoadSavedTasksFromJson()
+    {
+        StringBuilder content = new StringBuilder();
+        try (BufferedReader br = new BufferedReader(new FileReader(saveFilePath))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                content.append(line);
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+        content.toString().trim();
+    }
+
+    private String MapTaskToJson(Task task)
     {
         return "{\n" +
                 "\t\t\"id\": " + task.getId() + ",\n" +
